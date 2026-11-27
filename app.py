@@ -1,7 +1,7 @@
 import sqlite3
 import os
 from flask import Flask, render_template, request, redirect, url_for, session
-os.makedirs("static/images", exist_ok=True)
+os.makedirs("static", exist_ok=True)
 
 app = Flask(__name__)
 
