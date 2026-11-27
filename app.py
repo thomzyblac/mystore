@@ -64,9 +64,9 @@ def init_db():
         cursor.execute("INSERT INTO products (name, price, description, image) VALUES (?, ?, ?, ?)",
                        ("Cool Sneakers", "$50.00", "Super comfortable running shoes.", "sneakers.jpg"))
         cursor.execute("INSERT INTO products (name, price, description, image) VALUES (?, ?, ?, ?)",
-                       ("Vintage Watch", "$120.00", "A classic timepiece that never goes out of style.", "watch.jpg"))
+                       ("Vintage Watch", "$120.00", "A classic timepiece that never goes out of style.", "wristwatch.jpg"))
         cursor.execute("INSERT INTO products (name, price, description, image) VALUES (?, ?, ?, ?)",
-                       ("Wireless Headphones", "$85.00", "Crystal clear sound with deep bass.", "headphones.jpg"))
+                       ("Wireless Headphones", "$85.00", "Crystal clear sound with deep bass.", "headset.jpg"))
         conn.commit()
         
     conn.close()
