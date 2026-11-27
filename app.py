@@ -1,7 +1,6 @@
 import sqlite3
 import os
 from flask import Flask, render_template, request, redirect, url_for, session
-os.makedirs("static", exist_ok=True)
 
 app = Flask(__name__)
 
@@ -33,10 +32,11 @@ def admin_login():
             return render_template("admin_login.html", error="Wrong password")
     return render_template("admin_login.html")
 
-@app.route("/admin/logout")
-def admin_logout():
-    session.pop("admin_logged_in", None)
-    return redirect("/admin/login")
+@app.route('/admin', methods=['GET','POST'])
+def admin():
+    if not session.get("admin_logged_in"):
+        return redirect("/admin/login")
+    # ... rest of your admin code
 
 
 
