@@ -1,6 +1,6 @@
 import sqlite3
 import os
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session
 
 app = Flask(__name__)
 
@@ -8,6 +8,36 @@ app = Flask(__name__)
 DATABASE = 'database.db'
 UPLOAD_FOLDER = 'static/images'
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+
+# --- ADMIN LOGIN PROTECTION ---
+app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-123")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "thomzy123")
+
+@app.before_request
+def protect_admin():
+    if request.path == "/admin/login":
+        return None
+    if request.path.startswith("/admin"):
+        if not session.get("admin_logged_in"):
+            return redirect(url_for("admin_login"))
+
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+    if request.method == "POST":
+        password = request.form.get("password")
+        if password == ADMIN_PASSWORD:
+            session["admin_logged_in"] = True
+            return redirect("/admin")
+        else:
+            return render_template("admin_login.html", error="Wrong password")
+    return render_template("admin_login.html")
+
+@app.route("/admin/logout")
+def admin_logout():
+    session.pop("admin_logged_in", None)
+    return redirect("/admin/login")
+
+
 
 # 📞 Change this to your real WhatsApp number!
 WHATSAPP_NUMBER = "+2349035442963" 
