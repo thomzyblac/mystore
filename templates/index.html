@@ -31,7 +31,7 @@
         
         {% for product in products %}
         <div class="product-card">
-            <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}" class="product-img">
+            <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" class="product-img">
             
             <h3>{{ product.name }}</h3>
             <p>{{ product.description }}</p>
